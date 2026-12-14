@@ -3,962 +3,341 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="Портфолио 3D-моделирования и промышленной визуализации.">
-  <title>3D-портфолио — [Имя Фамилия]</title>
-
+  <meta name="description" content="Портфолио 3D-моделирования и промышленной визуализации">
+  <title>3D-портфолио — [Имя]</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b0d10;
-      --panel: #12161b;
-      --panel-light: #181e24;
-      --text: #f1f4f1;
-      --muted: #a0a9b0;
-      --accent: #d5ff4f;
-      --line: rgba(255, 255, 255, .12);
-      --radius: 18px;
-      --width: 1160px;
+      --bg: #0c0f12;
+      --panel: #151a1f;
+      --text: #f2f4f2;
+      --muted: #a7b0b5;
+      --accent: #d6ff52;
+      --line: #293138;
     }
-
     * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background:
-        radial-gradient(ellipse at 75% 5%, rgba(213, 255, 79, .07), transparent 32rem),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      font: 16px/1.6 system-ui, sans-serif;
     }
-
-    body.no-scroll { overflow: hidden; }
-
-    img { display: block; max-width: 100%; }
-
-    a { color: inherit; text-decoration: none; }
-
-    button { font: inherit; }
-
-    .container {
-      width: min(var(--width), calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .site-header {
-      position: sticky;
-      z-index: 20;
-      top: 0;
-      border-bottom: 1px solid var(--line);
-      background: rgba(11, 13, 16, .86);
-      backdrop-filter: blur(16px);
-    }
-
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
     .nav {
-      position: relative;
-      min-height: 76px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-size: 13px;
+    .nav a { text-decoration: none; }
+    .nav__brand { font-weight: 800; letter-spacing: .08em; }
+    .nav__brand span, .accent { color: var(--accent); }
+    .nav__links { display: flex; gap: 22px; color: var(--muted); }
+    .hero { padding: 72px 0 64px; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: .12em;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
-
-    .brand__mark {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #10140a;
-      font-size: 14px;
+    h1 {
+      max-width: 850px;
+      margin: 16px 0;
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1;
       letter-spacing: -.06em;
     }
-
-    .brand__slash { color: var(--accent); }
-
-    .nav__links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .nav__links a { transition: color .2s ease; }
-    .nav__links a:hover { color: var(--accent); }
-
-    .nav-toggle {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 13px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .hero {
-      padding: 72px 0 90px;
-    }
-
-    .hero__grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 58px;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 18px;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(213, 255, 79, .7);
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
-
-    .hero h1 {
-      max-width: 680px;
-      margin-bottom: 20px;
-      font-size: clamp(42px, 6.3vw, 78px);
-      line-height: .99;
-      letter-spacing: -.065em;
-    }
-
-    .hero h1 span { color: var(--accent); }
-
-    .hero__lead {
-      max-width: 560px;
-      margin-bottom: 28px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .hero__buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 40px;
-    }
-
+    .hero p, .about p { max-width: 720px; color: var(--muted); }
     .button {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 750;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-    }
-
-    .button:hover { transform: translateY(-2px); }
-
-    .button--primary {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 17px;
+      border-radius: 9px;
       background: var(--accent);
       color: #11150a;
-    }
-
-    .button--primary:hover { background: #e2ff84; }
-
-    .button--secondary {
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    .button--secondary:hover { border-color: var(--accent); }
-
-    .hero__stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 580px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-    }
-
-    .hero__stat strong {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .hero__stat span {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .hero__visual {
-      position: relative;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, .025);
-    }
-
-    .hero__visual img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      object-fit: cover;
-    }
-
-    .hero__caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 4px 2px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .hero__caption strong { color: var(--accent); }
-
-    .section {
-      padding: 82px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 30px;
-    }
-
-    .section-heading h2,
-    .profile h2,
-    .contact h2 {
-      margin-bottom: 0;
-      font-size: clamp(32px, 4vw, 48px);
-      line-height: 1.05;
-      letter-spacing: -.05em;
-    }
-
-    .section-heading__text {
-      max-width: 440px;
-      margin-bottom: 3px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .project {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      transition: border-color .25s ease, transform .25s ease;
-    }
-
-    .project:hover {
-      transform: translateY(-3px);
-      border-color: rgba(213, 255, 79, .45);
-    }
-
-    .project--featured {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-    }
-
-    .project__media {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      overflow: hidden;
-      border: 0;
-      background: #20252a;
-      cursor: zoom-in;
-      aspect-ratio: 4 / 3;
-    }
-
-    .project--featured .project__media { aspect-ratio: 1.35 / 1; }
-
-    .project__media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .5s ease;
-    }
-
-    .project__media:hover img { transform: scale(1.035); }
-
-    .project__media--contain {
-      background: #c9c9c5;
-    }
-
-    .project__media--contain img {
-      padding: 14px;
-      object-fit: contain;
-    }
-
-    .project__open {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      padding: 7px 10px;
-      border: 1px solid rgba(255, 255, 255, .22);
-      border-radius: 7px;
-      background: rgba(8, 10, 12, .72);
-      color: white;
-      font-size: 10px;
-      font-weight: 750;
-      letter-spacing: .1em;
-      opacity: 0;
-      transition: opacity .2s ease;
-    }
-
-    .project__media:hover .project__open,
-    .project__media:focus-visible .project__open { opacity: 1; }
-
-    .project__body {
-      padding: 22px;
-    }
-
-    .project--featured .project__body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(22px, 4vw, 42px);
-    }
-
-    .project__index {
-      margin-bottom: 11px;
-      color: var(--accent);
-      font-size: 11px;
       font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      text-decoration: none;
     }
-
-    .project__body h3 {
-      margin-bottom: 9px;
-      font-size: 21px;
-      line-height: 1.2;
-      letter-spacing: -.03em;
-    }
-
-    .project__body > p:not(.project__credit) {
-      margin-bottom: 15px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .project__credit {
-      margin-bottom: 0;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .project__credit span { color: var(--text); }
-
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .profile__copy {
-      max-width: 700px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .profile__copy h2 {
-      margin-bottom: 22px;
-      color: var(--text);
-    }
-
-    .profile__copy strong { color: var(--text); }
-
-    .profile__panel {
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-    }
-
-    .profile__panel h3 {
-      margin-bottom: 14px;
-      font-size: 16px;
-    }
-
-    .profile__list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .profile__list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 12px 0;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-    }
-
-    .profile__list span { color: var(--muted); }
-    .profile__list strong { text-align: right; }
-
-    .topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 25px;
-    }
-
-    .topic {
-      padding: 8px 12px;
+    section { padding: 54px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
+    .filters button {
+      padding: 8px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .contact {
-      padding-bottom: 90px;
-    }
-
-    .contact__panel {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 30px;
-      padding: clamp(24px, 5vw, 54px);
-      border: 1px solid rgba(213, 255, 79, .28);
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 100% 0, rgba(213, 255, 79, .1), transparent 42%),
-        var(--panel);
-    }
-
-    .contact__panel .eyebrow { margin-bottom: 12px; }
-
-    .contact__panel p {
-      max-width: 550px;
-      margin: 13px 0 0;
-      color: var(--muted);
-    }
-
-    .contact__details {
-      min-width: 230px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .contact__details strong { color: var(--text); }
-
-    .footer {
-      padding: 22px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer__inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .lightbox[hidden] { display: none; }
-
-    .lightbox {
-      position: fixed;
-      z-index: 50;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 28px;
-      background: rgba(3, 5, 7, .94);
-    }
-
-    .lightbox__figure {
-      max-width: min(1200px, 94vw);
-      max-height: 90vh;
-      margin: 0;
-      text-align: center;
-    }
-
-    .lightbox__figure img {
-      max-width: 100%;
-      max-height: 82vh;
-      margin: auto;
-      object-fit: contain;
-    }
-
-    .lightbox__caption {
-      padding-top: 12px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .lightbox__close {
-      position: absolute;
-      top: 20px;
-      right: 22px;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
       background: var(--panel);
-      color: white;
-      font-size: 25px;
+      color: var(--text);
       cursor: pointer;
     }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
+    .filters button.active { background: var(--accent); color: #11150a; }
+    .status { min-height: 26px; color: var(--muted); font-size: 14px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+      gap: 17px;
+      margin-top: 20px;
     }
-
-    @media (max-width: 760px) {
-      .nav-toggle { display: inline-flex; }
-
-      .nav__links {
-        position: absolute;
-        top: calc(100% + 8px);
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 10px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: #11151a;
-      }
-
-      .nav__links.is-open { display: flex; }
-
-      .nav__links a { padding: 11px 12px; }
-
-      .hero { padding: 48px 0 64px; }
-
-      .hero__grid,
-      .profile-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero__grid { gap: 36px; }
-
-      .section { padding: 64px 0; }
-
-      .section-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .project-grid { grid-template-columns: 1fr; }
-
-      .project--featured {
-        grid-column: auto;
-        grid-template-columns: 1fr;
-      }
-
-      .project--featured .project__media { aspect-ratio: 4 / 3; }
-
-      .contact__panel { grid-template-columns: 1fr; }
-
-      .footer__inner { flex-direction: column; }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
     }
-
-    @media (max-width: 480px) {
-      .container { width: min(var(--width), calc(100% - 28px)); }
-      .hero__stats { gap: 8px; }
-      .hero__stat span { font-size: 9px; }
-      .project__body { padding: 18px; }
-      .profile__list li { flex-direction: column; gap: 3px; }
-      .profile__list strong { text-align: left; }
+    .card[hidden] { display: none; }
+    .preview {
+      display: grid;
+      min-height: 210px;
+      aspect-ratio: 4 / 3;
+      place-items: center;
+      overflow: hidden;
+      background: #090b0d;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
+    .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .preview video {
+      width: 100%;
+      max-height: 400px;
+      background: #000;
+    }
+    .file-preview {
+      padding: 30px;
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .card__info { padding: 15px 17px 18px; }
+    .card h3 { margin: 0 0 5px; font-size: 17px; }
+    .filename { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .direct-link { display: inline-block; margin-top: 9px; color: var(--accent); font-size: 13px; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .panel {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 650px) {
+      .nav { flex-direction: column; }
+      .nav__links { gap: 15px; font-size: 14px; }
+      .hero { padding: 50px 0; }
+      .about { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
 <body>
-  <header class="site-header" id="top">
-    <div class="container nav">
-      <a class="brand" href="#top" aria-label="В начало страницы">
-        <span class="brand__mark">3D</span>
-        <span>PORTFOLIO<span class="brand__slash"> /</span></span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-        Меню <span aria-hidden="true">☰</span>
-      </button>
-
-      <nav class="nav__links" id="nav-links" aria-label="Основная навигация">
-        <a href="#works">Работы</a>
-        <a href="#profile">Профиль</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
+  <nav class="nav wrap">
+    <a class="nav__brand" href="#">3D<span> / </span>PORTFOLIO</a>
+    <div class="nav__links">
+      <a href="#works">Работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contacts">Контакты</a>
     </div>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="eyebrow">3D-моделирование · визуализация</div>
+    <h1>Промышленные сцены<span class="accent">.</span><br>Оборудование. Детали.</h1>
+    <p>
+      Портфолио 3D-моделей и визуализаций. Ранее занимался low-poly-моделированием
+      в Autodesk 3ds Max. Работы ниже загружаются автоматически из папки сайта.
+    </p>
+    <a class="button" href="#works">Смотреть работы ↓</a>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero__grid">
+  <main class="wrap">
+    <section id="works">
+      <div class="eyebrow">Портфолио</div>
+      <h2>Избранные работы<span class="accent">.</span></h2>
+      <p>Все подходящие изображения и видео из папки <code>images</code> появятся здесь автоматически.</p>
+
+      <div class="filters" aria-label="Фильтр работ">
+        <button class="active" data-filter="all">Всё</button>
+        <button data-filter="image">Изображения</button>
+        <button data-filter="video">Видео</button>
+        <button data-filter="model">3D-файлы</button>
+      </div>
+
+      <div class="status" id="status" aria-live="polite">Загружаю работы…</div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="about">
+      <div class="about">
         <div>
-          <p class="eyebrow"><span class="eyebrow__dot"></span> 3D-моделирование / визуализация</p>
-          <h1>Точность<br><span>в каждой детали.</span></h1>
-          <p class="hero__lead">
-            Портфолио 3D-моделей и промышленных сцен: оборудование,
-            технологические площадки и отдельные объекты.
-          </p>
-
-          <div class="hero__buttons">
-            <a class="button button--primary" href="#works">Смотреть работы <span aria-hidden="true">↘</span></a>
-            <a class="button button--secondary" href="#contacts">Связаться</a>
-          </div>
-
-          <div class="hero__stats">
-            <div class="hero__stat">
-              <strong>3D-моделирование</strong>
-              <span>направление</span>
-            </div>
-            <div class="hero__stat">
-              <strong>Autodesk 3ds Max</strong>
-              <span>опыт работы</span>
-            </div>
-            <div class="hero__stat">
-              <strong>Low-poly</strong>
-              <span>прежний опыт</span>
-            </div>
-          </div>
+          <div class="eyebrow">Профиль</div>
+          <h2>Обо мне<span class="accent">.</span></h2>
+          <p>Имя: [добавить имя].</p>
+          <p>Опыт: 3D-моделирование в Autodesk 3ds Max; ранее занимался low-poly.</p>
+          <p>Личный вклад в представленные проекты: [уточнить перед отправкой работодателю].</p>
         </div>
-
-        <div class="hero__visual">
-          <img
-            src="./images/work-01-industrial-scene.jpg"
-            alt="Промышленный технологический модуль с трубопроводами и оборудованием">
-          <div class="hero__caption">
-            <strong>Избранная работа</strong>
-            <span>01 / 07</span>
-          </div>
+        <div class="panel">
+          <h3>Навыки и программы</h3>
+          <p>Autodesk 3ds Max</p>
+          <p>Low-poly-моделирование</p>
+          <p>[Добавьте другие программы и навыки, которыми действительно владеете]</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="works">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Selected work / 01—07</p>
-            <h2>Избранные работы<span style="color:var(--accent)">.</span></h2>
-          </div>
-          <p class="section-heading__text">
-            Рендеры промышленных объектов и моделей. В каждой карточке оставлено
-            место для точного описания вашего вклада и использованных программ.
-          </p>
-        </div>
-
-        <div class="project-grid">
-          <article class="project project--featured">
-            <button class="project__media" type="button" data-lightbox
-                    data-title="Промышленный технологический модуль">
-              <img src="./images/work-01-industrial-scene.jpg"
-                   alt="Промышленный модуль с металлокаркасом, трубопроводами и оборудованием"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">01 / Главная работа</div>
-              <h3>Промышленный технологический модуль</h3>
-              <p>Общий вид установки с металлокаркасом, технологическими линиями и оборудованием.</p>
-              <p class="project__credit">
-                Моя роль: <span>[указать]</span><br>
-                ПО / рендер: <span>[указать]</span>
-              </p>
-            </div>
-          </article>
-
-          <article class="project">
-            <button class="project__media" type="button" data-lightbox
-                    data-title="Промышленная площадка">
-              <img src="./images/work-02-site-overview.jpg"
-                   alt="Общий вид промышленной площадки с модульными зданиями"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">02 / Общий план</div>
-              <h3>Промышленная площадка</h3>
-              <p>Площадка с модульными зданиями, ограждениями и технологическим оборудованием.</p>
-              <p class="project__credit">Моя роль / ПО: <span>[указать]</span></p>
-            </div>
-          </article>
-
-          <article class="project">
-            <button class="project__media" type="button" data-lightbox
-                    data-title="Трубопроводная арматура">
-              <img src="./images/work-03-valves-detail.jpg"
-                   alt="Крупный план трубопроводной арматуры и оборудования"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">03 / Детализация</div>
-              <h3>Трубопроводная арматура</h3>
-              <p>Крупный план оборудования, фланцевых соединений и трубной обвязки.</p>
-              <p class="project__credit">Моя роль / ПО: <span>[указать]</span></p>
-            </div>
-          </article>
-
-          <article class="project">
-            <button class="project__media" type="button" data-lightbox
-                    data-title="Компоновка технологического блока">
-              <img src="./images/work-04-process-unit.jpg"
-                   alt="Внутренняя компоновка технологического блока с трубами и оборудованием"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">04 / Технологический блок</div>
-              <h3>Компоновка оборудования</h3>
-              <p>Внутреннее устройство установки: трубопроводы, рамы и технологическое оборудование.</p>
-              <p class="project__credit">Моя роль / ПО: <span>[указать]</span></p>
-            </div>
-          </article>
-
-          <article class="project">
-            <button class="project__media" type="button" data-lightbox
-                    data-title="Монтаж промышленного модуля">
-              <img src="./images/work-05-crane-installation.jpg"
-                   alt="Кран выполняет монтаж промышленного модуля"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">05 / Монтажная сцена</div>
-              <h3>Монтаж промышленного модуля</h3>
-              <p>Сцена установки оборудования с мобильным краном и монтажной площадкой.</p>
-              <p class="project__credit">Моя роль / ПО: <span>[указать]</span></p>
-            </div>
-          </article>
-
-          <article class="project">
-            <button class="project__media" type="button" data-lightbox
-                    data-title="Оборудование нефтепромысла">
-              <img src="./images/work-06-pumpjack.jpg"
-                   alt="Станок-качалка и оборудование нефтепромысловой площадки"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">06 / Нефтепромысловое оборудование</div>
-              <h3>Станок-качалка</h3>
-              <p>Станок-качалка, устьевое оборудование и ограждение производственной площадки.</p>
-              <p class="project__credit">Моя роль / ПО: <span>[указать]</span></p>
-            </div>
-          </article>
-
-          <article class="project">
-            <button class="project__media project__media--contain" type="button" data-lightbox
-                    data-title="Отдельная 3D-модель">
-              <img src="./images/work-07-single-object.jpg"
-                   alt="Отдельная вытянутая 3D-модель на нейтральном фоне"
-                   loading="lazy">
-              <span class="project__open">УВЕЛИЧИТЬ ↗</span>
-            </button>
-            <div class="project__body">
-              <div class="project__index">07 / Отдельная модель</div>
-              <h3>Промышленный объект</h3>
-              <p>Изолированный рендер отдельной модели. Перед публикацией уточните её название и назначение.</p>
-              <p class="project__credit">Моя роль / ПО: <span>[указать]</span></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section profile" id="profile">
-      <div class="container profile-grid">
-        <div class="profile__copy">
-          <p class="eyebrow">Profile / обо мне</p>
-          <h2>3D-моделирование<br>с вниманием к форме.</h2>
-          <p>
-            Я — <strong>[Имя Фамилия]</strong>, 3D-моделлер. Ранее занимался
-            low-poly-моделированием в Autodesk 3ds Max. В этом портфолио собраны
-            примеры промышленных сцен и отдельных моделей.
-          </p>
-          <p>
-            Укажите в карточках, какие элементы и этапы вы выполняли лично.
-            Не оставляйте эти поля незаполненными перед отправкой работодателю.
-          </p>
-
-          <div class="topics" aria-label="Темы работ">
-            <span class="topic">Промышленные сцены</span>
-            <span class="topic">Оборудование</span>
-            <span class="topic">Трубопроводы и арматура</span>
-            <span class="topic">Low-poly — прежний опыт</span>
-          </div>
-        </div>
-
-        <aside class="profile__panel">
-          <h3>Профиль и инструменты</h3>
-          <ul class="profile__list">
-            <li><span>Основной инструмент</span><strong>Autodesk 3ds Max</strong></li>
-            <li><span>Опыт моделирования</span><strong>Low-poly</strong></li>
-            <li><span>Рендер-движок</span><strong>[указать]</strong></li>
-            <li><span>Дополнительное ПО</span><strong>[указать]</strong></li>
-            <li><span>Город / формат работы</span><strong>[указать]</strong></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section contact" id="contacts">
-      <div class="container">
-        <div class="contact__panel">
-          <div>
-            <p class="eyebrow">Contact / связь</p>
-            <h2>Обсудим вашу задачу?</h2>
-            <p>Замените контактные заглушки на актуальные данные, чтобы работодатель мог с вами связаться.</p>
-          </div>
-
-          <div class="contact__details">
-            <div><strong>Email:</strong> [указать почту]</div>
-            <div><strong>Telegram:</strong> [указать ссылку]</div>
-            <div><strong>Резюме на HH:</strong> [указать ссылку]</div>
-            <div><strong>Видео:</strong> [добавить ссылку на ролик]</div>
-          </div>
-        </div>
-      </div>
+    <section id="contacts">
+      <div class="eyebrow">Связаться</div>
+      <h2>Контакты<span class="accent">.</span></h2>
+      <p>Email: [добавить почту]</p>
+      <p>Telegram: [добавить ссылку]</p>
+      <p>Резюме на HH: [добавить ссылку]</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span>© <span id="year"></span> [Имя Фамилия]</span>
-      <span>3D-моделирование / промышленная визуализация</span>
-    </div>
-  </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
-       aria-label="Просмотр изображения" aria-hidden="true" hidden>
-    <button class="lightbox__close" type="button" aria-label="Закрыть изображение">×</button>
-    <figure class="lightbox__figure">
-      <img id="lightbox-image" src="" alt="">
-      <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
-    </figure>
-  </div>
+  <footer><div class="wrap">© <span id="year"></span> [Имя]</div></footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const OWNER = "mirexonlife";
+    const REPO = "portfolio";
+    const BRANCH = "main";
+    const FOLDER = "images";
 
-    const navToggle = document.querySelector(".nav-toggle");
-    const navLinks = document.querySelector(".nav__links");
+    const gallery = document.getElementById("gallery");
+    const status = document.getElementById("status");
+    const imageExt = /\.(jpg|jpeg|png|webp|gif|avif)$/i;
+    const videoExt = /\.(mp4|webm|m4v|mov|ogv)$/i;
+    const modelExt = /\.(max|fbx|obj|glb|gltf)$/i;
+    let cards = [];
 
-    navToggle.addEventListener("click", () => {
-      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!isOpen));
-      navLinks.classList.toggle("is-open", !isOpen);
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navToggle.setAttribute("aria-expanded", "false");
-        navLinks.classList.remove("is-open");
-      });
-    });
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightbox-image");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-    const lightboxClose = document.querySelector(".lightbox__close");
-    let lastTrigger = null;
-
-    document.querySelectorAll("[data-lightbox]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const image = button.querySelector("img");
-        lastTrigger = button;
-        lightboxImage.src = image.currentSrc || image.src;
-        lightboxImage.alt = image.alt;
-        lightboxCaption.textContent = button.dataset.title || image.alt;
-        lightbox.hidden = false;
-        lightbox.setAttribute("aria-hidden", "false");
-        document.body.classList.add("no-scroll");
-        lightboxClose.focus();
-      });
-    });
-
-    function closeLightbox() {
-      lightbox.hidden = true;
-      lightbox.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("no-scroll");
-      if (lastTrigger) lastTrigger.focus();
+    function kindOf(name) {
+      if (imageExt.test(name)) return "image";
+      if (videoExt.test(name)) return "video";
+      if (modelExt.test(name)) return "model";
+      return null;
     }
 
-    lightboxClose.addEventListener("click", closeLightbox);
+    function niceName(name) {
+      return name
+        .replace(/\.[^.]+$/, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim() || name;
+    }
 
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) closeLightbox();
+    function makeCard(file, kind) {
+      const url = file.download_url ||
+        `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FOLDER}/${encodeURIComponent(file.name)}`;
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.kind = kind;
+
+      const preview = document.createElement("div");
+      preview.className = "preview";
+
+      if (kind === "image") {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = niceName(file.name);
+        img.loading = "lazy";
+        img.decoding = "async";
+        link.appendChild(img);
+        preview.appendChild(link);
+      } else if (kind === "video") {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.preload = "metadata";
+        video.playsInline = true;
+        const source = document.createElement("source");
+        source.src = url;
+        video.appendChild(source);
+        preview.appendChild(video);
+      } else {
+        const badge = document.createElement("div");
+        badge.className = "file-preview";
+        badge.textContent = file.name.split(".").pop().toUpperCase() + " · 3D";
+        preview.appendChild(badge);
+      }
+
+      const info = document.createElement("div");
+      info.className = "card__info";
+
+      const title = document.createElement("h3");
+      title.textContent = niceName(file.name);
+
+      const filename = document.createElement("div");
+      filename.className = "filename";
+      filename.textContent = file.name;
+
+      info.append(title, filename);
+
+      if (kind === "model" || kind === "video") {
+        const link = document.createElement("a");
+        link.className = "direct-link";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = kind === "model" ? "Открыть / скачать файл ↗" : "Открыть видео отдельно ↗";
+        info.appendChild(link);
+      }
+
+      card.append(preview, info);
+      return card;
+    }
+
+    async function loadGallery() {
+      const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FOLDER}?ref=${BRANCH}`;
+
+      try {
+        const response = await fetch(api, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!response.ok) throw new Error("GitHub не вернул список файлов");
+
+        const entries = await response.json();
+        const files = entries
+          .filter(file => file.type === "file" && kindOf(file.name))
+          .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+
+        gallery.replaceChildren();
+        cards = files.map(file => {
+          const card = makeCard(file, kindOf(file.name));
+          gallery.appendChild(card);
+          return card;
+        });
+
+        if (!files.length) {
+          status.textContent = "В папке images пока нет изображений, видео или 3D-файлов.";
+          return;
+        }
+
+        const count = kind => files.filter(file => kindOf(file.name) === kind).length;
+        status.textContent =
+          `Найдено ${files.length} файлов: ${count("image")} изображений, ` +
+          `${count("video")} видео, ${count("model")} 3D-файлов.`;
+      } catch (error) {
+        status.textContent = "Не удалось загрузить список работ. Проверьте, что репозиторий публичный, а файлы находятся прямо в папке images.";
+      }
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        cards.forEach(card => {
+          card.hidden = filter !== "all" && card.dataset.kind !== filter;
+        });
+      });
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
-    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadGallery();
   </script>
 </body>
 </html>
