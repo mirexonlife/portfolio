@@ -1,343 +1,121 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Портфолио 3D-моделирования и промышленной визуализации">
-  <title>3D-портфолио — [Имя]</title>
-  <style>
-    :root {
-      --bg: #0c0f12;
-      --panel: #151a1f;
-      --text: #f2f4f2;
-      --muted: #a7b0b5;
-      --accent: #d6ff52;
-      --line: #293138;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 system-ui, sans-serif;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
-    .nav {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .nav a { text-decoration: none; }
-    .nav__brand { font-weight: 800; letter-spacing: .08em; }
-    .nav__brand span, .accent { color: var(--accent); }
-    .nav__links { display: flex; gap: 22px; color: var(--muted); }
-    .hero { padding: 72px 0 64px; }
-    .eyebrow {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h1 {
-      max-width: 850px;
-      margin: 16px 0;
-      font-size: clamp(42px, 8vw, 78px);
-      line-height: 1;
-      letter-spacing: -.06em;
-    }
-    .hero p, .about p { max-width: 720px; color: var(--muted); }
-    .button {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 12px 17px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #11150a;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    section { padding: 54px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
-    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
-    .filters button {
-      padding: 8px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--panel);
-      color: var(--text);
-      cursor: pointer;
-    }
-    .filters button.active { background: var(--accent); color: #11150a; }
-    .status { min-height: 26px; color: var(--muted); font-size: 14px; }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-      gap: 17px;
-      margin-top: 20px;
-    }
-    .card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--panel);
-    }
-    .card[hidden] { display: none; }
-    .preview {
-      display: grid;
-      min-height: 210px;
-      aspect-ratio: 4 / 3;
-      place-items: center;
-      overflow: hidden;
-      background: #090b0d;
-    }
-    .preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .preview video {
-      width: 100%;
-      max-height: 400px;
-      background: #000;
-    }
-    .file-preview {
-      padding: 30px;
-      color: var(--accent);
-      font-size: 24px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .card__info { padding: 15px 17px 18px; }
-    .card h3 { margin: 0 0 5px; font-size: 17px; }
-    .filename { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-    .direct-link { display: inline-block; margin-top: 9px; color: var(--accent); font-size: 13px; }
-    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .panel {
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--panel);
-    }
-    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    @media (max-width: 650px) {
-      .nav { flex-direction: column; }
-      .nav__links { gap: 15px; font-size: 14px; }
-      .hero { padding: 50px 0; }
-      .about { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <nav class="nav wrap">
-    <a class="nav__brand" href="#">3D<span> / </span>PORTFOLIO</a>
-    <div class="nav__links">
-      <a href="#works">Работы</a>
-      <a href="#about">Обо мне</a>
-      <a href="#contacts">Контакты</a>
-    </div>
-  </nav>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Андрей, 3D-моделлер и аниматор. Виртуальные тренажёры, промышленное окружение, модели оборудования и полигональная сетка."><meta name="theme-color" content="#101315"><title>Андрей — 3D-моделлер | Промышленные сцены</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:90%;max-width:1440px;background:#101315;color:#f5f6f2;font:16px Arial,sans-serif}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{padding:24px 0;border-bottom:1px solid #414648}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;background:none;border:0;padding:0}b,small,a:hover,button:hover{color:#ffcf41}small{font:13px monospace;letter-spacing:1px}main,#grid,#cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}main{grid-template-columns:4fr 6fr;align-items:center;padding:5vw 0}h1,h2{letter-spacing:-.055em;margin:22px 0;font-size:clamp(36px,4.05vw,66px);line-height:1}h2{font-size:clamp(34px,4vw,62px)}p{color:#bfc6c9;line-height:1.55;max-width:580px;font-size:18px}.cta,[aria-pressed=true]{display:inline-block;background:#ffcf41;color:#101315;padding:13px 20px;border-radius:30px}.cta{margin-top:12px}.cta:hover{background:white;color:black}img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#23292d}main img{aspect-ratio:1.55}.row{margin:14px 0}section{border-top:1px solid #414648;padding:32px 0 60px}#grid{margin-top:30px}#grid button{text-align:left;font-size:clamp(18px,2vw,30px);letter-spacing:-.03em}#grid img{margin-bottom:14px}#grid small{margin-right:12px}dialog{width:min(96%,1300px);background:#15191b;color:white;border:none}dialog::backdrop{background:#000e}dialog img,dialog video{aspect-ratio:auto;max-height:70vh;object-fit:contain}dialog button,.arrow{font-size:25px;padding:5px 10px}#filters button{padding:10px 14px}#filters{gap:4px}
+@media(max-width:800px){main,#grid,#cv{grid-template-columns:1fr;gap:22px}main{padding:42px 0 18px}h1{font-size:9vw}header{font-size:14px}#filters button{font-size:14px;padding:10px}p{font-size:16px}}
+@media print{body,p,small,b{background:white;color:black}nav,.cta,footer,#filters,.arrow,main>div+div,video,dialog{display:none!important}main,#cv{display:block;padding:0}#grid{grid-template-columns:1fr 1fr;gap:10px}#grid button,p{font-size:12px}#grid img{height:115px;object-fit:contain}h1,h2{font-size:25px;margin:8px 0}section,header{padding:8px}article{break-inside:avoid}#cv{break-before:page}#cv p{font-size:14px}#cv .cta{display:inline;color:black;padding:0}}
+article+article{border-top:1px solid #414648;margin-top:28px;padding-top:28px}h3{line-height:1.3}#cv small{line-height:1.6} 
+main img{aspect-ratio:16/9}h1{font-size:4vw}main{grid-template-columns:38fr 62fr}
+#mesh{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%}
+.compare{position:relative;--cut:50%;background:#41474a;border-radius:10px;overflow:hidden}
+.compare img{aspect-ratio:1.35;object-fit:contain;background:#41474a}
+.compare img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+.compare:after{content:'↔';position:absolute;left:var(--cut);top:50%;transform:translate(-50%,-50%);background:#ffcf41;color:#111;padding:10px;border-radius:50%;box-shadow:0 -250px 0 -18px #ffcf41;pointer-events:none}
+.compare:before{content:'';position:absolute;top:0;bottom:0;width:2px;background:#ffcf41;left:var(--cut);z-index:1;pointer-events:none}
+.compare input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #ffcf41}
+#grid img{object-fit:contain;background:#202529}#grid button:hover img{outline:2px solid #ffcf41}
+#grid button{align-self:start}#grid button small{display:block;margin-bottom:7px}
+@media(max-width:800px){main,#mesh{grid-template-columns:1fr;gap:16px}h1{font-size:9vw}#caption{max-width:62%}header nav{gap:11px}}
+@media print{#mesh,main,header,#grid button:nth-child(n+7){display:none}#grid img{height:150px}#grid button{font-size:14px}#works:before{content:'Андрей / 3D-моделлер и аниматор'}#grid small{color:black}}
 
-  <header class="hero wrap">
-    <div class="eyebrow">3D-моделирование · визуализация</div>
-    <h1>Промышленные сцены<span class="accent">.</span><br>Оборудование. Детали.</h1>
-    <p>
-      Портфолио 3D-моделей и визуализаций. Ранее занимался low-poly-моделированием
-      в Autodesk 3ds Max. Работы ниже загружаются автоматически из папки сайта.
-    </p>
-    <a class="button" href="#works">Смотреть работы ↓</a>
-  </header>
+html{scroll-padding-top:20px}body{max-width:1320px}header strong{font-size:20px}header nav{gap:28px}.hh,.print{color:#ffcf41}.meta{line-height:1.7;color:#ddd;font-size:15px;border-left:2px solid #ffcf41;padding-left:14px;margin:22px 0}.actions{justify-content:flex-start;font-size:15px}.actions .cta{margin:0;font-weight:bold}
+main{grid-template-columns:minmax(0,40fr) minmax(0,60fr);padding:4vw 0}main img{border-radius:14px}h1{font-size:clamp(42px,5vw,78px)}#caption{letter-spacing:0}#grid button{font-size:clamp(19px,1.8vw,28px)}#grid button span,#detail{display:block;font-size:16px;line-height:1.5;color:#b9c1c6;letter-spacing:0;margin-top:8px}#grid button img{aspect-ratio:16/9}#grid button:nth-child(-n+2) img{object-fit:cover}#grid{row-gap:44px}dialog::backdrop{background:#060809ef}dialog{max-height:96dvh;border-radius:12px}dialog video,dialog img{max-height:64dvh}#detail{max-width:80ch}.loading{padding:15px;color:#ffcf41}button:focus-visible,a:focus-visible{outline:3px solid #ffcf41;outline-offset:3px}
+@media(max-width:900px){main{grid-template-columns:1fr}header nav{gap:14px}header{font-size:14px}h1{font-size:clamp(37px,9vw,64px)}main{padding:32px 0 12px}#caption{max-width:59%}#grid{row-gap:28px}#filters{font-size:14px}#filters button{padding:9px}#grid button span{font-size:15px}}
+@media print{.print,dialog,#filters,footer,header,main,#mesh,#grid button span{display:none!important}#grid{gap:14px}#grid button img{height:135px}#cv .cta:after{content:" · mirexonlife.github.io/portfolio/"}}
+</style>
+<header><strong><b>◩</b> Андрей / 3D</strong><nav><a href="#works">Работы</a><a href="#mesh">Топология</a><a href="#cv">Опыт</a><a class="hh" target="_blank" rel="noopener noreferrer" href="https://tyumen.hh.ru/resume/b649246aff10e004e80039ed1f7530354d3842">Резюме на hh.ru ↗</a></nav></header>
+<main><div><small>АНДРЕЙ &nbsp; / &nbsp; ПОРТФОЛИО</small><h1>3D-моделлер<br>и аниматор<b>.</b></h1><p>Моделирую промышленные объекты по технической документации. Создавал виртуальные тренажёры для нефтегазовой отрасли — от отдельных узлов до производственных площадок.</p>
+<div class="meta">10 лет 7 месяцев общего стажа<br>3ds Max · Low-poly · 3D-анимация</div>
+<nav class="actions"><button class="cta" onclick="show(0)">▶ &nbsp; Unreal Engine · 0:49</button><a href="#works">Все работы ↓</a></nav></div>
+<div><button style="width:100%" onclick="show(slides[current])"><img id="cover" alt=""></button><div class="row"><small id="caption"></small><nav><button class="arrow" aria-label="Назад" onclick="hero(current-1)">←</button><button class="arrow" aria-label="Вперёд" onclick="hero(current+1)">→</button></nav></div></div></main>
+<section id="works"><div class="row"><h2>Портфолио<b>.</b></h2><nav id="filters"></nav></div><div id="grid"></div></section>
+<section id="mesh"><div><small>LOW-POLY / ТОПОЛОГИЯ</small><h2>3D-принтер<b>.</b></h2><p>Сравните рендер и полигональную сетку в одном ракурсе. На сетке видны фаски корпуса, крепёж и геометрия катушки.</p><p>Перетащите разделитель или используйте стрелки клавиатуры.</p><button class="cta" onclick="show(9)">Сетка крупным планом ↗</button></div>
+<div><div class="compare"><img src="assets/3d_printer_render_0006.webp" alt="Рендер принтера"><img src="assets/3d_printer_render_wire_0006.webp" alt="Сетка принтера"><input type="range" aria-label="Доля рендера" value="50" oninput="this.parentNode.style.setProperty('--cut',this.value+'%')"></div><div class="row"><small>РЕНДЕР</small><small>СЕТКА</small></div></div></section>
+<section id="cv"><div><small>РЕЗЮМЕ / АНДРЕЙ</small><h2>Опыт работы<b>.</b></h2>
+<h3>10 лет 7 месяцев общего стажа</h3>
+<p>Моя специализация — 3D-моделирование и анимация для виртуальных тренажёров. Работал с технической документацией предприятий и воссоздавал в 3D реальные производственные объекты.</p>
+<h3>Инструменты и навыки</h3><p>Autodesk 3ds Max · Adobe Photoshop · Adobe After Effects</p><p>Low-poly-моделирование, визуализация, анимация объектов и персонажей, интерактивные учебные материалы.</p>
+<h3>Формат работы</h3><p>Рассматриваю постоянную работу и проектную занятость. Готов работать удалённо, в офисе или в гибридном формате, выезжать в командировки.</p>
+<a class="cta" href="https://tyumen.hh.ru/resume/b649246aff10e004e80039ed1f7530354d3842" target="_blank" rel="noopener noreferrer">Резюме на hh.ru ↗</a><p style="font-size:14px">Для просмотра нужен вход в аккаунт работодателя.</p><button class="print" onclick="print()">Распечатать или сохранить в PDF ↗</button></div>
+<div><article><small>07.2014 — 12.2018 · 4 ГОДА 6 МЕСЯЦЕВ</small>
+<h3>3D-моделлер-аниматор</h3><strong>ООО «Профессиональная группа»</strong>
+<p>Создавал виртуальные тренажёры для нефтегазовой отрасли. Моделировал оборудование и производственные площадки по образцу действующих предприятий.</p></article>
+<article><small>06.2008 — 06.2014 · 6 ЛЕТ 1 МЕСЯЦ</small>
+<h3>Программист-разработчик и преподаватель</h3><strong>НИИ ЭОР, Тюменский нефтегазовый университет</strong>
+<p>Разрабатывал виртуальные тренажёры для нефтегазовой отрасли. Создавал 3D-модели, анимировал объекты и персонажей, готовил интерактивные ролики по материалам предприятий.</p>
+<p>Обучал преподавателей работе с программами и компьютерными тренажёрами. Разрабатывал интерактивные курсы и видеопрезентации.</p></article></div></section>
+<footer><a href="https://tyumen.hh.ru/resume/b649246aff10e004e80039ed1f7530354d3842" target="_blank" rel="noopener noreferrer">Связаться через hh.ru ↗</a><a href="#">Наверх ↑</a></footer>
+<dialog id="viewer"><div class="row"><strong id="label"></strong><button aria-label="Закрыть" onclick="viewer.close()">×</button></div><div id="media"></div><div id="detail"></div><div class="row"><button onclick="step(-1)" aria-label="Предыдущая работа">←</button><button onclick="step(1)" aria-label="Следующая работа">→</button></div></dialog>
+<script>
+const works=[
+['U.mp4','Лаборатория в Unreal Engine','Видео','00:49'],
+['R.mp4','OilLink · Промышленная анимация','Видео','02:38'],
+['Mupn_edg_2_0000.webp','Резервуары и площадки обслуживания','Сцены'],
+['sk_render_9min6sec.webp','Станок-качалка на промысле','Сцены'],
+['cam_16_render_1.webp','Интерьер технологического блока','Сцены'],
+['3_0596.webp','Трубопровод в разрезе','Детали'],
+['camera_01_front.webp','Теплообменник · Общий вид','Детали'],
+['camera_03_uvel_trubok2.webp','Теплообменник · Трубный пучок','Детали'],
+['3d_printer_render_0006.webp','3D-принтер · Рендер','Модели'],
+['3d_printer_render_wire_0006.webp','3D-принтер · Сетка','Модели'],
+['Filter_1.webp','Фильтрация сжатого воздуха','Сцены']];
+const archive=[['r_v4_cm2_1070.jpg','Монтаж блок-модуля','Сцены'],
+['frame_0084.jpg','Каркас и компоновка оборудования','Сцены'],
 
-  <main class="wrap">
-    <section id="works">
-      <div class="eyebrow">Портфолио</div>
-      <h2>Избранные работы<span class="accent">.</span></h2>
-      <p>Все подходящие изображения и видео из папки <code>images</code> появятся здесь автоматически.</p>
+['39.jpg','Трубопроводная арматура','Детали'],
+['37.jpg','Обвязка трубопровода','Детали'],
+['final-4ПМС-КВ-122.jpg','Металлические детали','Детали']];
 
-      <div class="filters" aria-label="Фильтр работ">
-        <button class="active" data-filter="all">Всё</button>
-        <button data-filter="image">Изображения</button>
-        <button data-filter="video">Видео</button>
-        <button data-filter="model">3D-файлы</button>
-      </div>
-
-      <div class="status" id="status" aria-live="polite">Загружаю работы…</div>
-      <div class="gallery" id="gallery"></div>
-    </section>
-
-    <section id="about">
-      <div class="about">
-        <div>
-          <div class="eyebrow">Профиль</div>
-          <h2>Обо мне<span class="accent">.</span></h2>
-          <p>Имя: [добавить имя].</p>
-          <p>Опыт: 3D-моделирование в Autodesk 3ds Max; ранее занимался low-poly.</p>
-          <p>Личный вклад в представленные проекты: [уточнить перед отправкой работодателю].</p>
-        </div>
-        <div class="panel">
-          <h3>Навыки и программы</h3>
-          <p>Autodesk 3ds Max</p>
-          <p>Low-poly-моделирование</p>
-          <p>[Добавьте другие программы и навыки, которыми действительно владеете]</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacts">
-      <div class="eyebrow">Связаться</div>
-      <h2>Контакты<span class="accent">.</span></h2>
-      <p>Email: [добавить почту]</p>
-      <p>Telegram: [добавить ссылку]</p>
-      <p>Резюме на HH: [добавить ссылку]</p>
-    </section>
-  </main>
-
-  <footer><div class="wrap">© <span id="year"></span> [Имя]</div></footer>
-
-  <script>
-    const OWNER = "mirexonlife";
-    const REPO = "portfolio";
-    const BRANCH = "main";
-    const FOLDER = "images";
-
-    const gallery = document.getElementById("gallery");
-    const status = document.getElementById("status");
-    const imageExt = /\.(jpg|jpeg|png|webp|gif|avif)$/i;
-    const videoExt = /\.(mp4|webm|m4v|mov|ogv)$/i;
-    const modelExt = /\.(max|fbx|obj|glb|gltf)$/i;
-    let cards = [];
-
-    function kindOf(name) {
-      if (imageExt.test(name)) return "image";
-      if (videoExt.test(name)) return "video";
-      if (modelExt.test(name)) return "model";
-      return null;
-    }
-
-    function niceName(name) {
-      return name
-        .replace(/\.[^.]+$/, "")
-        .replace(/[_-]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim() || name;
-    }
-
-    function makeCard(file, kind) {
-      const url = file.download_url ||
-        `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FOLDER}/${encodeURIComponent(file.name)}`;
-      const card = document.createElement("article");
-      card.className = "card";
-      card.dataset.kind = kind;
-
-      const preview = document.createElement("div");
-      preview.className = "preview";
-
-      if (kind === "image") {
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener";
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = niceName(file.name);
-        img.loading = "lazy";
-        img.decoding = "async";
-        link.appendChild(img);
-        preview.appendChild(link);
-      } else if (kind === "video") {
-        const video = document.createElement("video");
-        video.controls = true;
-        video.preload = "metadata";
-        video.playsInline = true;
-        const source = document.createElement("source");
-        source.src = url;
-        video.appendChild(source);
-        preview.appendChild(video);
-      } else {
-        const badge = document.createElement("div");
-        badge.className = "file-preview";
-        badge.textContent = file.name.split(".").pop().toUpperCase() + " · 3D";
-        preview.appendChild(badge);
-      }
-
-      const info = document.createElement("div");
-      info.className = "card__info";
-
-      const title = document.createElement("h3");
-      title.textContent = niceName(file.name);
-
-      const filename = document.createElement("div");
-      filename.className = "filename";
-      filename.textContent = file.name;
-
-      info.append(title, filename);
-
-      if (kind === "model" || kind === "video") {
-        const link = document.createElement("a");
-        link.className = "direct-link";
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = kind === "model" ? "Открыть / скачать файл ↗" : "Открыть видео отдельно ↗";
-        info.appendChild(link);
-      }
-
-      card.append(preview, info);
-      return card;
-    }
-
-    async function loadGallery() {
-      const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FOLDER}?ref=${BRANCH}`;
-
-      try {
-        const response = await fetch(api, {
-          headers: { Accept: "application/vnd.github+json" }
-        });
-        if (!response.ok) throw new Error("GitHub не вернул список файлов");
-
-        const entries = await response.json();
-        const files = entries
-          .filter(file => file.type === "file" && kindOf(file.name))
-          .sort((a, b) => a.name.localeCompare(b.name, "ru"));
-
-        gallery.replaceChildren();
-        cards = files.map(file => {
-          const card = makeCard(file, kindOf(file.name));
-          gallery.appendChild(card);
-          return card;
-        });
-
-        if (!files.length) {
-          status.textContent = "В папке images пока нет изображений, видео или 3D-файлов.";
-          return;
-        }
-
-        const count = kind => files.filter(file => kindOf(file.name) === kind).length;
-        status.textContent =
-          `Найдено ${files.length} файлов: ${count("image")} изображений, ` +
-          `${count("video")} видео, ${count("model")} 3D-файлов.`;
-      } catch (error) {
-        status.textContent = "Не удалось загрузить список работ. Проверьте, что репозиторий публичный, а файлы находятся прямо в папке images.";
-      }
-    }
-
-    document.querySelectorAll("[data-filter]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll("[data-filter]").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-        const filter = button.dataset.filter;
-        cards.forEach(card => {
-          card.hidden = filter !== "all" && card.dataset.kind !== filter;
-        });
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    loadGallery();
-  </script>
-</body>
-</html>
+works.push(...archive);
+const notes=[
+'Видеозапись сцены в редакторе Unreal Engine. Интерьер, освещение и расположение оборудования в ограниченном пространстве.',
+'Презентационный ролик OilLink Tech. Переход от проектных чертежей к объёмным моделям промышленных установок.',
+'Общий вид двух резервуаров. Жёлтые ограждения выделяют проходы и лестницы на разных уровнях.',
+'Наземное оборудование скважины в окружении. На металлических поверхностях видны следы износа.',
+'Компоновка труб, приборов и кабельных трасс внутри модуля.',
+'Разрез показывает внутренние каналы запорной арматуры.',
+'Корпус, фланцевые соединения и опоры в одном ракурсе.',
+'Продольный разрез открывает внутреннее устройство теплообменника.',
+'Модель с открытым корпусом, катушкой и панелью управления.',
+'Сетка корпуса, фасок и круговых элементов. Сравнение с рендером — в разделе «Топология».',
+'Цветом выделены фильтры на четырёх линиях подачи сжатого воздуха.',
+'Промышленная площадка с краном, модульным зданием и опорными конструкциями.',
+'Вид сверху показывает взаимное расположение несущего каркаса и оборудования.',
+'Крупный план трубопроводной арматуры на открытой площадке.',
+'Сочетание труб разных диаметров, фланцев и приборов.',
+'Предметная визуализация двух деталей с металлической поверхностью.'];
+let current=0,active=0,category='Все',visible=[];
+const url=i=>(i<11?'assets/':'images/')+encodeURIComponent(works[i][0]);
+const slides=[2,3,10];
+function hero(i){current=(i+3)%3;let k=slides[current];cover.src=url(k);cover.alt=works[k][1];caption.textContent='0'+(current+1)+' / '+cover.alt}
+function render(){
+filters.replaceChildren();grid.replaceChildren();visible=[];
+for(const c of new Set(['Все',...works.map(w=>w[2])])){
+let btn=document.createElement('button');btn.textContent=c;btn.setAttribute('aria-pressed',c===category);btn.onclick=()=>{category=c;render()};filters.append(btn)}
+works.forEach(([file,title,group],i)=>{
+if(category!=='Все'&&group!==category)return;
+visible.push(i);let btn=document.createElement('button'),num=document.createElement('small'),item=document.createElement('img');
+item.loading='lazy';item.src=i<2?url(i).replace('mp4','jpg'):url(i);item.alt='';num.textContent=group==='Видео'?'▶ '+(works[i][3]||'Видео'):String(i+1).padStart(2,'0')+' / '+group;btn.append(item,num,title);if(notes[i]){let desc=document.createElement('span');desc.textContent=notes[i];btn.append(desc)}btn.onclick=()=>show(i);grid.append(btn)})}
+let controller,objectURL;
+function release(){controller?.abort();if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;media.replaceChildren()}
+async function show(i){
+release();active=i;label.textContent=works[i][1];detail.textContent=notes[i]||'';
+if(!viewer.open)viewer.showModal();
+if(works[i][2]!=='Видео'){let img=new Image();img.alt=label.textContent;img.src=url(i);media.append(img);return}
+const el=document.createElement('video');el.controls=true;el.playsInline=true;
+if(i===1)el.innerHTML='<track kind="subtitles" src="assets/en.vtt" srclang="en" label="English">';
+media.append(el);if(i>=2){el.src=url(i);el.play().catch(()=>{});return}
+el.poster=url(i).replace('mp4','jpg');
+const status=document.createElement('div');status.className='loading';status.setAttribute('role','status');status.textContent='Загрузка видео…';media.append(status);
+controller=new AbortController();const signal=controller.signal;
+try{
+let count=i===0?5:14,done=0,queue=0,parts=Array(count);
+async function worker(){while(queue<count){const k=queue++;let response=await fetch(url(i).replace('.mp4','.part'+String(k).padStart(2,'0')),{signal});if(!response.ok)throw Error();parts[k]=await response.arrayBuffer();status.textContent='Загрузка видео · '+Math.round(100*++done/count)+'%'}}
+await Promise.all(Array.from({length:4},worker));if(signal.aborted)return;
+objectURL=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));el.src=objectURL;status.remove();el.play().catch(()=>{})
+}catch(error){if(signal.aborted)return;controller.abort();status.replaceChildren();let retry=document.createElement('button');retry.textContent='Повторить загрузку видео ↻';retry.onclick=()=>show(i);status.append(retry)}
+}
+function step(d){let list=visible.includes(active)&&visible.length>1?visible:works.map((_,i)=>i);show(list[(list.indexOf(active)+d+list.length)%list.length])}
+viewer.onclose=release;viewer.onkeydown=e=>{if(e.target.tagName!=='VIDEO'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)};
+hero(0);render();
+</script></html>
